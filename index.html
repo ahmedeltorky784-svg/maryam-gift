@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>𝐾𝑜𝑙 𝐷ᥫ᭡𝑛𝑖ƚყ❣️🏡</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+  body{min-height:100vh;background:radial-gradient(circle at top,#460b0b,#180303 72%);color:#fdf2ea;padding:22px 14px 75px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:440px}
+  .card{background:linear-gradient(180deg,rgba(56,10,10,.94),rgba(34,5,5,.96));border:1px solid rgba(255,196,158,.22);border-radius:24px;padding:22px 18px;box-shadow:0 20px 48px rgba(0,0,0,.68);margin-bottom:18px}
+
+  /* شاشة القفل */
+  .lock-screen{text-align:center;padding:30px 18px}
+  .top-tag{font-size:22px;font-weight:800;color:#ffe9d8;margin-bottom:18px;word-break:break-word;letter-spacing:.3px}
+  .lock-stage{width:130px;height:130px;margin:10px auto 22px;border-radius:22px;background:radial-gradient(circle at 30% 25%,#b52222,#4b0707);display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 14px 30px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,235,215,.35);border:1px solid rgba(255,210,175,.3);transition:transform .35s ease,background .35s ease}
+  .lock-stage.swing{animation:swingLock 1.5s ease-in-out infinite}
+  .lock-stage.shake{animation:wrongShake .42s ease-in-out}
+  .lock-stage.open-anim{transform:scale(1.14) rotate(-8deg);background:radial-gradient(circle at 30% 25%,#2d8a4e,#134224)}
+  @keyframes swingLock{
+    0%,100%{transform:rotate(0deg)}
+    25%{transform:rotate(-11deg)}
+    50%{transform:rotate(11deg)}
+    75%{transform:rotate(-6deg)}
+  }
+  @keyframes wrongShake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-9px) rotate(-4deg)}
+    40%{transform:translateX(9px) rotate(4deg)}
+    60%{transform:translateX(-6px)}
+    80%{transform:translateX(6px)}
+  }
+  .pass-wrap{display:flex;align-items:center;gap:8px;background:rgba(20,3,3,.55);border:1px solid rgba(255,200,165,.32);border-radius:16px;padding:6px 10px}
+  .pass-wrap input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:17px;padding:8px 4px;text-align:center}
+  .pass-wrap input::placeholder{color:rgba(255,222,198,.5);font-size:14px}
+  .go-btn{width:42px;height:42px;border-radius:12px;border:none;background:linear-gradient(135deg,#b82323,#6d0f0f);color:#fff;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+  .tools-row{margin-top:12px;display:flex;justify-content:center}
+  .reveal-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,200,165,.28);color:#ffe7d4;border-radius:999px;padding:7px 15px;font-size:13px;font-weight:700;cursor:pointer}
+  .err-msg{display:none;margin-top:14px;padding:10px 12px;border-radius:14px;background:rgba(185,28,28,.22);border:1px solid rgba(255,115,115,.45);color:#ff9494;font-size:13.5px;font-weight:700;line-height:1.65}
+  .err-msg.show{display:block}
+
+  /* المرحلة الأولى: الرسالة */
+  #stage1,#stage2{display:none}
+  .red-title{text-align:center;color:#ff4d4d;font-size:27px;font-weight:900;margin-bottom:16px;text-shadow:0 3px 16px rgba(255,60,60,.3)}
+  .letter-box{background:rgba(22,4,4,.48);border:1px solid rgba(255,196,158,.16);border-radius:18px;padding:18px 15px;font-size:15px;line-height:2;color:#fff4eb;white-space:pre-line}
+  .primary-btn{display:block;width:100%;margin-top:18px;padding:15px 16px;border-radius:16px;border:1px solid rgba(255,205,170,.35);background:linear-gradient(135deg,#b52222,#6b0e0e);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.48)}
+
+  /* المرحلة الثانية: العداد والأغنية والصور والرسائل */
+  .hero-en{text-align:center;font-size:28px;font-weight:900;letter-spacing:2px;color:#fff2e8;margin-bottom:4px}
+  .hero-sub{text-align:center;font-size:14.5px;color:#f5ceb4;margin-bottom:18px}
+  .grid-6{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .t-box{background:rgba(22,4,4,.55);border:1px solid rgba(255,196,158,.18);border-radius:16px;padding:12px 6px;text-align:center}
+  .t-num{font-size:19px;font-weight:900;color:#fff;word-break:break-word}
+  .t-lbl{font-size:12px;color:#eabda0;margin-top:4px;font-weight:600}
+  .date-bar{text-align:center;background:rgba(22,4,4,.55);border:1px solid rgba(255,196,158,.2);border-radius:999px;padding:10px 14px;font-size:15px;font-weight:800;color:#ffe9d8;margin-bottom:18px}
+
+  /* مشغل الأغنية */
+  .player-card{background:rgba(22,4,4,.62);border:1px solid rgba(255,196,158,.24);border-radius:18px;padding:14px;margin-bottom:20px}
+  .player-top{display:flex;align-items:center;gap:12px}
+  .p-btn{width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#c42525,#731010);color:#fff;font-size:17px;font-weight:800;cursor:pointer;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+  .p-info{flex:1;min-width:0}
+  .p-song{font-size:15px;font-weight:800;color:#fff}
+  .p-artist{font-size:12.5px;color:#eabda0;margin-top:2px}
+  .p-time{font-size:11.5px;color:#ffd8be;font-variant-numeric:tabular-nums}
+  .seek-row{margin-top:12px}
+  .seek-bar{width:100%;accent-color:#ff6b57;cursor:pointer}
+
+  .sec-title{text-align:center;font-size:21px;font-weight:900;color:#ffeadd;margin:20px 0 12px}
+  .photo-box{background:rgba(22,4,4,.55);border:1px solid rgba(255,196,158,.18);border-radius:18px;padding:12px;margin-bottom:14px;text-align:center}
+  .photo-box img{width:100%;max-height:290px;object-fit:cover;border-radius:14px;background:#1b0303;margin-bottom:10px;display:block}
+  .photo-cap{font-size:15px;font-weight:800;color:#fff2e8}
+
+  .reasons-box{background:rgba(22,4,4,.52);border:1px solid rgba(255,196,158,.18);border-radius:18px;padding:14px}
+  .r-item{padding:9px 6px;border-bottom:1px solid rgba(255,196,158,.12);font-size:14px;line-height:1.8;color:#fbf0e6}
+  .r-item:last-child{border-bottom:none}
+
+  .final-note{text-align:center;margin-top:20px;padding:18px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(148,24,24,.75),rgba(74,10,10,.88));border:1px solid rgba(255,205,170,.28);font-size:19px;font-weight:900;color:#fff5ec}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- واجهة القفل -->
+  <div id="lockCard" class="card lock-screen">
+    <div class="top-tag">𝐾𝑜𝑙 𝐷ᥫ᭡𝑛𝑖ƚყ❣️🏡</div>
+    <div id="lockAnim" class="lock-stage swing">🔒</div>
+    <div class="pass-wrap">
+      <input id="passInput" type="password" placeholder="اكتبي الباسورد" autocomplete="off" />
+      <button id="enterBtn" class="go-btn" type="button">➜</button>
+    </div>
+    <div class="tools-row">
+      <button id="toggleReveal" class="reveal-btn" type="button">👁 اظهار كلمة السر يعمري</button>
+    </div>
+    <div id="wrongMsg" class="err-msg">كلمة السر غلط يقلبي اكتبي تاني متبقيش نادلة تنسيه😂</div>
+  </div>
+
+  <!-- رسالة البداية -->
+  <div id="stage1" class="card">
+    <div class="red-title">احنا مميزين</div>
+    <div class="letter-box">❤️النهاردة 12/12 الساعة 12 ❤️
+
+عارفة أنا مستني اللحظة دي ليه؟ علشان أكون أول حد يقولك في الوقت ده إنك أجمل حاجة حصلت في حياتي وإن وجودك جنبي بيفرق معايا في كل حاجة وإن مهما عدى علينا من أيام حلوة أو صعبة فإنتي لسه ليكي مكان جوا قلبي محدش يقدر ياخده
+
+أنا مش عاوز أقولك كلام حب وخلاص أنا عاوزك تحسي بكل كلمة بقولها ليكي عاوزك تعرفي إنك بالنسبالي مش مجرد حبيبة إنتي صاحبتي وأماني وراحتي والضحكة اللي بتيجي على قلبي من غير سبب إنتي الشخص اللي لما بفكر في بكرة بتمنى يكون موجود فيه ولما بدعي ربنا بدعي إنك تكوني من نصيبي وإن ربنا يجمعنا في الحلال ويكتب لنا أيام أجمل من كل اللي فات
+
+يمكن مش بعرف كل مرة أعبّر عن اللي جوايا ويمكن ساعات بتصرف بطريقة تضايقك أو أخليكي تحسي إني مش مقدر وجودك بس والله إنتي غالية عندي أكتر من أي كلام ومش عاوز أكون سبب في دمعة تنزل من عيونك ولا زعل يسكن قلبك أنا عاوز أكون الشخص اللي يطمنك ويسندك ويقف جنبك ويخليكي دايما حاسة إنك محبوبة ومقدرة
+
+في يوم 12/12 وفي الساعة 12 حبيت أقولك إن قلبي اختارك وإن كل يوم بيعدي بيأكدلي إنك مش شخص عادي في حياتي وإن حبك جوايا مش مرتبط بيوم ولا بتاريخ ولا بساعة حبك موجود في كل وقت في كل دعوة وفي كل مرة بفتكر فيها ضحكتك وفي كل لحظة بتمنى أكون جنبك فيها
+
+بحبك يا أجمل نصيب نفسي ربنا يكتبهولي وبحب تفاصيلك كلها وبحب وجودك وبحب حتى اللحظات اللي بنختلف فيها وبنرجع نفهم بعض من جديد نفسي نفضل لبعض ونكبر مع بعض ونحقق أحلامنا مع بعض وأفضل طول العمر الشخص اللي تختاري تحكيله كل حاجة واللي تلاقيه جنبك مهما الدنيا كانت صعبة
+
+كل 12/12 وإنتي حبيبتي وكل 12 وكل يوم وكل لحظة وإنتي أجمل حاجة في قلبي ❤️🫂
+
+بحبك يا روحي وربنا يديمك نعمة في حياتي ويجمعنا دايما على خير ويجعل اللي جاي بينا أجمل وأحن وأهدى من كل اللي فات ❤️🥹</div>
+    <button id="toStage2" class="primary-btn" type="button">دوسي هنا لسه الموضوع طويل😂</button>
+  </div>
+
+  <!-- العداد والأغنية والصور والرسائل -->
+  <div id="stage2" class="card">
+    <div class="hero-en">FOR YOU</div>
+    <div class="hero-sub">❤️ كل لحظة معاكي هي عمر جديد</div>
+
+    <div class="grid-6">
+      <div class="t-box"><div id="cYears" class="t-num">1</div><div class="t-lbl">السنوات</div></div>
+      <div class="t-box"><div id="cMonths" class="t-num">4</div><div class="t-lbl">الأشهر</div></div>
+      <div class="t-box"><div id="cDays" class="t-num">503</div><div class="t-lbl">الأيام</div></div>
+      <div class="t-box"><div id="cHours" class="t-num">12,072</div><div class="t-lbl">الساعات</div></div>
+      <div class="t-box"><div id="cMinutes" class="t-num">724,320</div><div class="t-lbl">الدقائق</div></div>
+      <div class="t-box"><div id="cSeconds" class="t-num">43,459,200</div><div class="t-lbl">الثواني</div></div>
+    </div>
+
+    <div class="date-bar">16/7/2025❤️1/12/2026</div>
+
+    <div class="player-card">
+      <div class="player-top">
+        <button id="playToggle" class="p-btn" type="button">▶</button>
+        <div class="p-info">
+          <div class="p-song">بحبك - رامي صبري 🎵</div>
+          <div id="trackState" class="p-artist">جاهزة للتشغيل مباشرة من الصفحة</div>
+        </div>
+        <div id="timeDisp" class="p-time">0:00 / 0:00</div>
+      </div>
+      <div class="seek-row">
+        <input id="seekBar" class="seek-bar" type="range" min="0" max="100" value="0" step="0.1" />
+      </div>
+      <audio id="songPlayer" src="song.mp3" preload="metadata"></audio>
+    </div>
+
+    <div class="sec-title">صور ذكرتنا</div>
+    <div id="photosWrap"></div>
+
+    <div class="sec-title">رسالة اخيرا ليكي ❤️</div>
+    <div id="reasonsWrap" class="reasons-box"></div>
+
+    <div class="final-note">ملناش غير بعض ينور عيني</div>
+  </div>
+
+</div>
+
+<script>
+const CORRECT_PASS = "16/7/2025";
+const START_DATE = new Date(2025, 6, 16, 0, 0, 0);
+
+const passInput = document.getElementById("passInput");
+const enterBtn = document.getElementById("enterBtn");
+const toggleReveal = document.getElementById("toggleReveal");
+const lockAnim = document.getElementById("lockAnim");
+const wrongMsg = document.getElementById("wrongMsg");
+const lockCard = document.getElementById("lockCard");
+const stage1 = document.getElementById("stage1");
+const stage2 = document.getElementById("stage2");
+
+toggleReveal.addEventListener("click", () => {
+  const hidden = passInput.type === "password";
+  passInput.type = hidden ? "text" : "password";
+  toggleReveal.textContent = hidden ? "🙈 اخفاء كلمة السر" : "👁 اظهار كلمة السر يعمري";
+});
+
+function submitPass() {
+  const val = passInput.value.trim();
+  if (val === CORRECT_PASS) {
+    wrongMsg.classList.remove("show");
+    lockAnim.classList.remove("swing", "shake");
+    lockAnim.classList.add("open-anim");
+    lockAnim.textContent = "🔓";
+    setTimeout(() => {
+      lockCard.style.display = "none";
+      stage1.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 360);
+  } else {
+    wrongMsg.classList.add("show");
+    lockAnim.classList.remove("swing", "shake");
+    void lockAnim.offsetWidth;
+    lockAnim.classList.add("shake");
+    setTimeout(() => {
+      lockAnim.classList.remove("shake");
+      lockAnim.classList.add("swing");
+    }, 450);
+  }
+}
+
+enterBtn.addEventListener("click", submitPass);
+passInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") submitPass();
+});
+
+document.getElementById("toStage2").addEventListener("click", () => {
+  stage1.style.display = "none";
+  stage2.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  refreshCounter();
+});
+
+function refreshCounter() {
+  const now = new Date();
+  const diffSec = Math.max(0, Math.floor((now - START_DATE) / 1000));
+  const totalDays = Math.floor(diffSec / 86400);
+  const totalHours = Math.floor(diffSec / 3600);
+  const totalMinutes = Math.floor(diffSec / 60);
+  const years = Math.floor(totalDays / 365);
+  const months = Math.floor((totalDays % 365) / 30);
+
+  document.getElementById("cYears").textContent = years.toLocaleString("en-US");
+  document.getElementById("cMonths").textContent = months.toLocaleString("en-US");
+  document.getElementById("cDays").textContent = totalDays.toLocaleString("en-US");
+  document.getElementById("cHours").textContent = totalHours.toLocaleString("en-US");
+  document.getElementById("cMinutes").textContent = totalMinutes.toLocaleString("en-US");
+  document.getElementById("cSeconds").textContent = diffSec.toLocaleString("en-US");
+}
+refreshCounter();
+setInterval(refreshCounter, 1000);
+
+const songPlayer = document.getElementById("songPlayer");
+const playToggle = document.getElementById("playToggle");
+const seekBar = document.getElementById("seekBar");
+const timeDisp = document.getElementById("timeDisp");
+const trackState = document.getElementById("trackState");
+
+function fmtTime(sec) {
+  if (!isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+songPlayer.addEventListener("loadedmetadata", () => {
+  timeDisp.textContent = `0:00 / ${fmtTime(songPlayer.duration)}`;
+});
+
+songPlayer.addEventListener("timeupdate", () => {
+  if (songPlayer.duration) {
+    seekBar.value = (songPlayer.currentTime / songPlayer.duration) * 100;
+    timeDisp.textContent = `${fmtTime(songPlayer.currentTime)} / ${fmtTime(songPlayer.duration)}`;
+  }
+});
+
+songPlayer.addEventListener("error", () => {
+  trackState.textContent = "تأكد من وجود ملف song.mp3 داخل مجلد الصفحة";
+});
+
+seekBar.addEventListener("input", () => {
+  if (songPlayer.duration) {
+    songPlayer.currentTime = (seekBar.value / 100) * songPlayer.duration;
+  }
+});
+
+playToggle.addEventListener("click", () => {
+  if (songPlayer.paused) {
+    songPlayer.play().then(() => {
+      playToggle.textContent = "❚❚";
+      trackState.textContent = "جاري التشغيل الآن ❤️";
+    }).catch(() => {
+      trackState.textContent = "اضغط تاني أو تأكد من وجود ملف song.mp3";
+    });
+  } else {
+    songPlayer.pause();
+    playToggle.textContent = "▶";
+    trackState.textContent = "متوقفة مؤقتاً";
+  }
+});
+
+const PHOTOS = [
+  { src: "last1.jpg", cap: "1لما كنا في البدايات 😭❤️" },
+  { src: "last2.jpg", cap: "2لما اتقفشت وانا بكلمها😂❤️" }
+];
+const photosWrap = document.getElementById("photosWrap");
+PHOTOS.forEach(p => {
+  const card = document.createElement("div");
+  card.className = "photo-box";
+  card.innerHTML = `<img src="${p.src}" alt="${p.cap}" onerror="this.style.display='none'" /><div class="photo-cap">${p.cap}</div>`;
+  photosWrap.appendChild(card);
+});
+
+const REASONS = [
+  "1. بحبك علشان إنتي كل حلمي 💭",
+  "2. بحبك علشان إنتي اللي بستناه كل يوم ⏳",
+  "3. بحبك علشان وجودك بيطمن قلبي 🫀",
+  "4. بحبك علشان ضحكتك بتفرحني 😊",
+  "5. بحبك علشان إنتي أجمل حاجة حصلتلي ✨",
+  "6. بحبك علشان معاكي بحس إني مش لوحدي 🤝",
+  "7. بحبك علشان إنتي حبيبتي وصاحبتي وكل دنيتي 🌍",
+  "8. بحبك علشان صوتك بيهون عليا كل حاجة 🎶",
+  "9. بحبك علشان عيونك فيها راحة لقلبي 👀",
+  "10. بحبك علشان إنتي أول حد بييجي في بالي 💫",
+  "11. بحبك علشان بفرح لما أشوف اسمك 💌",
+  "12. بحبك علشان وجودك بيخلّي يومي أحلى ☀️",
+  "13. بحبك علشان إنتي أقرب حد لقلبي ❤️",
+  "14. بحبك علشان تفاصيلك كلها بحبها 🌸",
+  "15. بحبك علشان إنتي أماني وسط الدنيا 🛡️",
+  "16. بحبك علشان معاكي بحس إني على طبيعتي 🌿",
+  "17. بحبك علشان إنتي اللي نفسي أكمل معاها 🛤️",
+  "18. بحبك علشان قلبك جميل 💖",
+  "19. بحبك علشان بتفرقي معايا في كل حاجة 🌟",
+  "20. بحبك علشان إنتي أجمل نصيب بتمناه 🤲",
+  "21. بحبك علشان كلامك بيريحني 🕊️",
+  "22. بحبك علشان زعلك بيزعلني 😔",
+  "23. بحبك علشان فرحتك بتفرح قلبي 🎉",
+  "24. بحبك علشان إنتي أجمل من كل أمنياتي 🌠",
+  "25. بحبك علشان بحب أحكيلك كل حاجة 🗣️",
+  "26. بحبك علشان إنتي اللي نفسي أشوفها كل يوم 🌅",
+  "27. بحبك علشان مفيش حد شبهك 💎",
+  "28. بحبك علشان إنتي مميزة في عيني 👑",
+  "29. بحبك علشان وجودك نعمة 🙏",
+  "30. بحبك علشان إنتي بتخلّي للحياة طعم 🍯",
+  "31. بحبك علشان نفسي أحقق أحلامي معاكي 🏆",
+  "32. بحبك علشان إنتي اللي قلبي اختارها 🎯",
+  "33. بحبك علشان بحب أسمع أخبارك 📲",
+  "34. بحبك علشان بحب أطمن عليكي 🫂",
+  "35. بحبك علشان إنتي حتة من قلبي 💓",
+  "36. بحبك علشان مهما زعلنا بفضل أحبك ♾️",
+  "37. بحبك علشان إنتي أجمل حكاية في حياتي 📖",
+  "38. بحبك علشان بحب أفتكر كل لحظة بينا 📸",
+  "39. بحبك علشان إنتي اللي بتخليني أبتسم من غير سبب 😄",
+  "40. بحبك علشان نفسي أشوفك مبسوطة دايماً 🌈",
+  "41. بحبك علشان إنتي راحة قلبي ☁️",
+  "42. بحبك علشان بحب غيرتك عليا 🔥",
+  "43. بحبك علشان بحب اهتمامك بيا 🌷",
+  "44. بحبك علشان إنتي أول أمنية وآخر أمنية 🕯️",
+  "45. بحبك علشان نفسي أكون سندك 💪",
+  "46. بحبك علشان إنتي اللي بختارها كل يوم ✅",
+  "47. بحبك علشان وجودك بيهون تعب الدنيا 🔋",
+  "48. بحبك علشان إنتي أجمل من أي كلام 🦋",
+  "49. بحبك علشان بحب أدعيلك 🕌",
+  "50. بحبك علشان نفسي ربنا يجمعنا على خير 💍",
+  "51. بحبك علشان إنتي اللي نفسي أصحى على صوتها 🌤️",
+  "52. بحبك علشان بحب أشاركك يومي 📅",
+  "53. بحبك علشان بحب تفاصيلك حتى الصغيرة منها 🔍",
+  "54. بحبك علشان إنتي اللي بتوحشيني بسرعة 🥀",
+  "55. بحبك علشان بحب وجودك جنبي 👫",
+  "56. بحبك علشان إنتي أجمل حاجة في عيني 🌹",
+  "57. بحبك علشان قلبك بيهمني 💗",
+  "58. بحبك علشان بحب أشوفك بتضحكي 😁",
+  "59. بحبك علشان إنتي اللي نفسي أفرحها 🎁",
+  "60. بحبك علشان معاكي بحس إن الدنيا لسه بخير 🌱",
+  "61. بحبك علشان إنتي حبيبتي مهما حصل 🔒",
+  "62. بحبك علشان بحب أسمع منك كلمة بحبك 🥰",
+  "63. بحبك علشان إنتي اللي نفسي أحكيلها عن المستقبل 🔮",
+  "64. بحبك علشان إنتي أحلى جزء في يومي 🍰",
+  "65. بحبك علشان بحب وجودك في حياتي 🏡",
+  "66. بحبك علشان إنتي اللي بفتقدها وهي مش معايا 🌙",
+  "67. بحبك علشان بحب أبص في عيونك 😍",
+  "68. بحبك علشان إنتي بتخلّي قلبي يدق بطريقة مختلفة 💓",
+  "69. بحبك علشان إنتي اللي نفسي أعيش معاها أجمل أيام 🏖️",
+  "70. بحبك علشان بحب أحس إنك قريبة مني 🧲",
+  "71. بحبك علشان إنتي أجمل هدية من ربنا 🎀",
+  "72. بحبك علشان بحب أسمع صوت ضحكتك 😂",
+  "73. بحبك علشان إنتي اللي نفسي أطمن عليها قبل ما أنام 🛌",
+  "74. بحبك علشان بحب أكون أول حد يفرحك 🎈",
+  "75. بحبك علشان إنتي اللي بتكملي فرحتي 🧩",
+  "76. بحبك علشان بحب لما تحكيلي عن أحلامك 🌌",
+  "77. بحبك علشان إنتي اللي نفسي أحقق معاها كل حاجة 🚀",
+  "78. بحبك علشان بحب أقولك كلام حلو 💌",
+  "79. بحبك علشان إنتي اللي قلبي بيرتاحلها 🛋️",
+  "80. بحبك علشان إنتي أجمل إحساس عشته 💞",
+  "81. بحبك علشان بحب أفتكر أول كلام بينا 💬",
+  "82. بحبك علشان إنتي اللي نفسي أفضل جنبها 🧭",
+  "83. بحبك علشان بحب أشوفك ناجحة ومبسوطة 🎓",
+  "84. بحبك علشان إنتي اللي بتخلّي أيامي أجمل 🌺",
+  "85. بحبك علشان بحب أشاركك حتى أبسط تفاصيل يومي ☕",
+  "86. بحبك علشان إنتي اللي نفسي أحتفل معاها بكل مناسبة 🥂",
+  "87. بحبك علشان إنتي حبيبتي اللي مفيش زيها 🦄",
+  "88. بحبك علشان بحب أحس إنك بخير 🍀",
+  "89. بحبك علشان إنتي اللي نفسي أخليها أسعد واحدة 👸",
+  "90. بحبك علشان بحب كل حاجة بتخصك 🧣",
+  "91. بحبك علشان إنتي اللي نفسي أعيش معاها العمر كله 👵👴",
+  "92. بحبك علشان إنتي بتخلّي قلبي يفرح من أبسط حاجة 🌼",
+  "93. بحبك علشان بحب وجودك حتى في سكوتك 🤫",
+  "94. بحبك علشان إنتي اللي نفسي أكون سبب في ابتسامتها 😊",
+  "95. بحبك علشان بحب لما تناديني باسمي 📣",
+  "96. بحبك علشان إنتي اللي بدعي ربنا تكوني من نصيبي 🤲",
+  "97. بحبك علشان بحب أحس إننا بنكبر سوا 🌳",
+  "98. بحبك علشان إنتي اللي نفسي أبدأ معاها كل سنة جديدة 🎆",
+  "99. بحبك علشان مهما كتبت مش هقدر أوصف كل اللي جوايا ✍️",
+  "100. بحبك علشان إنتي مريم، ومريم بالنسبالي مش مجرد اسم، دي حكاية قلبي كلها ❤️"
+];
+const reasonsWrap = document.getElementById("reasonsWrap");
+REASONS.forEach(txt => {
+  const d = document.createElement("div");
+  d.className = "r-item";
+  d.textContent = txt;
+  reasonsWrap.appendChild(d);
+});
+</script>
+</body>
+</html>
